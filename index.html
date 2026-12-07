@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HallHop — Classroom Hall Pass Station</title>
+  <meta name="description" content="A little hop. Then right back. A fast, privacy-first classroom hall pass station for iPad, Mac, Raspberry Pi, and iPhone." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .brand { font-weight: 700; font-size: 1.25rem; color: var(--text); margin-left: 0; }
+    .hero { padding: 3.5rem 0 2.5rem; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; margin: 0 0 1rem; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 2rem; }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-right: 0.75rem;
+    }
+    .cta:hover { background: var(--accent-hover); }
+    .cta.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h3 { margin-top: 0; font-size: 1.05rem; }
+    .card p { color: var(--muted); margin-bottom: 0; font-size: 0.95rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 1rem; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="/">HallHop</a>
+      <div>
+        <a href="#features">Features</a>
+        <a href="#hosting">Hosted vs Self-Hosted</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>A little hop. Then right back.</h1>
+      <p>
+        HallHop is a fast, privacy-first classroom hall pass station for iPad, Mac, and Raspberry Pi,
+        paired with a real-time iPhone app for teachers.
+      </p>
+      <a class="cta" href="#hosting">Get Started</a>
+      <a class="cta secondary" href="/support.html">Documentation &amp; Support</a>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Tap-to-Go Kiosk</h3>
+        <p>Students tap their name and destination on a classroom iPad, older MacBook, or Raspberry Pi touchscreen.</p>
+      </div>
+      <div class="card">
+        <h3>Teacher Companion App</h3>
+        <p>See who is out right now from your iPhone, get instant notifications, and export PDF or CSV pass reports.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy-First</h3>
+        <p>Minimal student data, no ads, no tracking. Run on our managed cloud or self-host on your own server with ntfy.</p>
+      </div>
+    </section>
+
+    <section id="hosting" class="grid">
+      <div class="card">
+        <h3>Managed Cloud</h3>
+        <p>Zero server setup, automatic backups, and native Apple Push Notifications (APNs) straight to the Teacher app.</p>
+      </div>
+      <div class="card">
+        <h3>Self-Hosted (Free)</h3>
+        <p>Deploy with Docker Compose on your own hardware. Full data ownership and optional ntfy notification support.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; HallHop</span>
+    <div>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/support.html">Support</a>
+    </div>
+  </footer>
+</body>
+</html>
