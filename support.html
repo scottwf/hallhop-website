@@ -3,19 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — HallHop</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.65; color: #0f172a; }
-    a { color: #d97706; }
-  </style>
+  <title>Support &amp; FAQ — HallHop</title>
+  <meta name="description" content="Get help with HallHop, join the TestFlight beta, pair a classroom kiosk, or report an issue." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <p><a href="/">&larr; Back to HallHop</a></p>
-  <h1>HallHop Support</h1>
-  <p>Need help setting up HallHop, pairing a classroom iPad/Mac kiosk, or self-hosting with Docker?</p>
-  <ul>
-    <li><strong>Self-Hosting Guide:</strong> Coming soon in <code>docs/</code>.</li>
-    <li><strong>Issue Tracker:</strong> <a href="https://github.com/scottwf/hallhop-website/issues">GitHub Issues</a></li>
-  </ul>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" alt="HallHop logo" />
+        <span>HallHop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#features">Features</a>
+        <a href="./#hosting">Hosted vs Self-Hosted</a>
+        <a href="docs/">Docs</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <div class="eyebrow">Support &amp; FAQ</div>
+    <h1>How can we help?</h1>
+    <p class="lead">Troubleshooting, setup help, and TestFlight beta information for HallHop and HallHop Kiosk.</p>
+
+    <div class="callout" id="beta">
+      <strong>TestFlight Beta:</strong> HallHop for iPhone and HallHop Kiosk for iPad are entering TestFlight beta.
+      Check back here for the public TestFlight link or open a request on GitHub Issues to join early.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Do students need accounts or logins?</h3>
+    <p>No. Once you pair a classroom iPad, MacBook, or Raspberry Pi kiosk, students simply tap their name and choose a destination.</p>
+
+    <h3>Can I self-host HallHop for privacy?</h3>
+    <p>Yes! Self-hosting with Docker will always be free. You can also connect your own <code>ntfy</code> server in settings for instant notifications without using cloud push services. See the <a href="docs/#self-hosting">Self-Hosting Guide</a>.</p>
+
+    <h3>How do I lock an iPad so students can't leave the kiosk?</h3>
+    <p>Use Apple's built-in <strong>Guided Access</strong> (Settings &rarr; Accessibility &rarr; Guided Access). HallHop Kiosk automatically keeps the display awake and hides the status bar.</p>
+
+    <h3>Will HallHop Kiosk work on an older classroom MacBook?</h3>
+    <p>Yes. You can use the web kiosk in full-screen mode today, and our native MacBook Kiosk app targets macOS 12 Monterey and newer (Universal Intel + Apple Silicon) so even 2015 MacBook Airs work smoothly.</p>
+
+    <h3>How do I report a bug or request a feature?</h3>
+    <p>Open an issue on our public repository: <a href="https://github.com/scottwf/hallhop-website/issues">github.com/scottwf/hallhop-website/issues</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 HallHop.</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="docs/">Documentation</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

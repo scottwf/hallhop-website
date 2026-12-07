@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — HallHop</title>
+  <meta name="description" content="Setup guides for HallHop: self-hosting with Docker, ntfy notifications, iPad Guided Access kiosk, MacBook kiosk, and Raspberry Pi." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/logo.svg" alt="HallHop logo" />
+        <span>HallHop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#features">Features</a>
+        <a href="../#hosting">Hosted vs Self-Hosted</a>
+        <a href="./" aria-current="page">Docs</a>
+        <a href="../support.html">Support</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <div class="eyebrow">Documentation</div>
+    <h1>HallHop Setup &amp; Self-Hosting</h1>
+    <p class="lead">Everything you need to set up a classroom kiosk, connect the Teacher iPhone app, or self-host your own HallHop server.</p>
+
+    <h2 id="quick-start">1. Classroom Quick Start</h2>
+    <ol>
+      <li><strong>Create or connect your classroom:</strong> Sign in to your hosted HallHop account or point the app at your self-hosted server URL.</li>
+      <li><strong>Add your roster:</strong> Open the Teacher area &rarr; <strong>Roster &rarr; Import students</strong> to paste names or upload a CSV/TSV file.</li>
+      <li><strong>Pair a classroom kiosk:</strong> Open HallHop Kiosk on an iPad, MacBook, or browser and authorize it once with your teacher credentials.</li>
+    </ol>
+
+    <h2 id="ipad-kiosk">2. iPad Kiosk &amp; Guided Access</h2>
+    <p><strong>HallHop Kiosk</strong> runs on iPadOS 15.0 and newer, keeps the screen awake automatically, and hides the status bar so students stay focused on the pass board.</p>
+    <ol>
+      <li>Install <strong>HallHop Kiosk</strong> from the App Store / TestFlight.</li>
+      <li>Enter your server URL and pair the kiosk with your classroom.</li>
+      <li>On the iPad, open <strong>Settings &rarr; Accessibility &rarr; Guided Access</strong> and turn it on.</li>
+      <li>Open HallHop Kiosk and triple-click the Side/Home button to lock the iPad into the hall pass screen.</li>
+    </ol>
+
+    <h2 id="mac-kiosk">3. Classroom MacBook Kiosk</h2>
+    <p>Have an older classroom MacBook (including 2015+ Intel MacBook Airs running macOS 12 Monterey or newer)? You can run either the dedicated <strong>HallHop Kiosk for Mac</strong> app or open your HallHop URL in full-screen kiosk mode in Safari/Chrome.</p>
+
+    <h2 id="self-hosting">4. Self-Hosting with Docker</h2>
+    <p>HallHop is a lightweight Node.js + SQLite application with zero third-party runtime dependencies and a read-only container filesystem (aside from <code>/data</code>).</p>
+    <pre><code>services:
+  hallhop:
+    image: hallhop:latest # or build from source
+    restart: unless-stopped
+    ports:
+      - "3040:3040"
+    environment:
+      HALLHOP_ORIGIN: "https://hallhop.yourdomain.com"
+      HALLHOP_SECURE_COOKIE: "true"
+      HALLHOP_INITIAL_PASSWORD: "change-me-12-chars-min"
+    volumes:
+      - ./data:/data</code></pre>
+    <div class="callout">
+      <strong>HTTPS Reverse Proxy:</strong> When accessing HallHop from school Wi-Fi or the mobile apps, place it behind an HTTPS reverse proxy (Caddy, Traefik, or Cloudflare Tunnel) and ensure <code>HALLHOP_ORIGIN</code> matches the exact HTTPS URL.
+    </div>
+
+    <h2 id="notifications">5. Notifications (ntfy vs APNs)</h2>
+    <ul>
+      <li><strong>Self-Hosted (<code>ntfy</code>):</strong> Configure your <code>ntfy</code> topic and server URL in <strong>Teacher Settings &rarr; Notifications</strong> to receive instant alerts via the free ntfy app—no Apple Push certificate required.</li>
+      <li><strong>Hosted Cloud (APNs):</strong> Native Apple Push Notifications work out of the box in the <strong>HallHop</strong> Teacher iPhone app.</li>
+    </ul>
+
+    <h2 id="backups">6. Persistence &amp; Backups</h2>
+    <p>HallHop stores accounts and per-classroom pass histories in SQLite (WAL mode) and creates automatic local recovery snapshots under <code>/data/backupsets</code>. For self-hosted deployments, include your <code>/data</code> volume in your regular off-host backup schedule.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 HallHop.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../support.html">Support</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

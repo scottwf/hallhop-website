@@ -4,23 +4,92 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — HallHop</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.65; color: #0f172a; }
-    a { color: #d97706; }
-  </style>
+  <meta name="description" content="HallHop Privacy Policy for the HallHop Teacher iOS app, HallHop Kiosk app, and HallHop web service." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <p><a href="/">&larr; Back to HallHop</a></p>
-  <h1>Privacy Policy</h1>
-  <p><em>Draft — update contact email and effective date before App Store submission.</em></p>
-  <p>HallHop is designed for classroom privacy. We do not sell data, display ads, or use third-party analytics trackers.</p>
-  <h2>Data Stored</h2>
-  <ul>
-    <li><strong>Self-Hosted Instances:</strong> All roster names, destinations, and pass logs remain exclusively on the server you operate.</li>
-    <li><strong>Hosted Instances:</strong> Classroom rosters and pass timestamps are stored solely to provide the hall pass service to your authorized teacher account and paired classroom kiosks.</li>
-    <li><strong>Push Notifications:</strong> If enabled, an Apple Push Notification service (APNs) device token is stored to deliver pass alerts to your teacher device.</li>
-  </ul>
-  <h2>Contact</h2>
-  <p>For privacy questions or data deletion requests, visit our <a href="/support.html">Support page</a>.</p>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" alt="HallHop logo" />
+        <span>HallHop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#features">Features</a>
+        <a href="./#hosting">Hosted vs Self-Hosted</a>
+        <a href="docs/">Docs</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <div class="eyebrow">Privacy Policy</div>
+    <h1>HallHop Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 2026</p>
+    <p>
+      HallHop is built for classrooms and designed around data minimization. We do not sell personal data,
+      display advertising, or embed third-party behavioral tracking SDKs in our apps or website.
+    </p>
+
+    <h2>1. Self-Hosted Deployments</h2>
+    <p>
+      When you connect the HallHop Teacher app or HallHop Kiosk app to your own self-hosted HallHop server,
+      your classroom roster, destinations, and pass logs are transmitted directly between your devices and your
+      server. HallHop does not collect, view, or store your classroom data.
+    </p>
+
+    <h2>2. Hosted Service</h2>
+    <p>If you use the managed HallHop hosted service, we store only the information required to operate the service:</p>
+    <ul>
+      <li><strong>Teacher Account Information:</strong> Email address or username and hashed password credentials used to authenticate your classroom.</li>
+      <li><strong>Classroom Roster &amp; Pass Records:</strong> Display names (we recommend first name and last initial), custom destinations, and departure/return timestamps entered by you or your paired classroom kiosk.</li>
+      <li><strong>Push Notification Tokens:</strong> If you opt into notifications in the HallHop Teacher app, we store your Apple Push Notification service (APNs) device token solely to deliver pass alerts to your device.</li>
+    </ul>
+
+    <h2>3. Student Privacy</h2>
+    <p>
+      Students do not create accounts, enter passwords, or provide email addresses or personal identifiers to HallHop.
+      Classroom kiosks display only the roster display names configured by the teacher. Teachers can export or permanently
+      delete classroom data at any time.
+    </p>
+
+    <h2>4. Local Device Storage</h2>
+    <p>
+      The iOS, iPadOS, and macOS apps store your server URL and session credentials securely in the Apple Keychain
+      so paired kiosks and teacher devices remain signed in.
+    </p>
+
+    <h2>5. Third-Party Services</h2>
+    <p>
+      When push notifications are enabled on a hosted account, alert payloads are delivered through Apple Push
+      Notification service (APNs). Self-hosted users who enable <code>ntfy</code> send alerts to the <code>ntfy</code>
+      endpoint they configure.
+    </p>
+
+    <h2>6. Data Retention &amp; Deletion</h2>
+    <p>
+      Classroom data on hosted accounts is retained while your account is active. You may request full export or
+      permanent deletion of your account and classroom records at any time through our <a href="support.html">Support page</a>.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      Questions about this policy or data deletion requests? Please reach out via our <a href="support.html">Support page</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 HallHop.</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="docs/">Documentation</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

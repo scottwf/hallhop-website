@@ -3,148 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HallHop — Classroom Hall Pass Station</title>
-  <meta name="description" content="A little hop. Then right back. A fast, privacy-first classroom hall pass station for iPad, Mac, Raspberry Pi, and iPhone." />
-  <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header, main, footer {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 1.25rem;
-      font-size: 0.95rem;
-    }
-    nav a:hover { color: var(--text); }
-    .brand { font-weight: 700; font-size: 1.25rem; color: var(--text); margin-left: 0; }
-    .hero { padding: 3.5rem 0 2.5rem; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; margin: 0 0 1rem; }
-    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 2rem; }
-    .cta {
-      display: inline-block;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 600;
-      padding: 0.8rem 1.4rem;
-      border-radius: 10px;
-      text-decoration: none;
-      margin-right: 0.75rem;
-    }
-    .cta:hover { background: var(--accent-hover); }
-    .cta.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin: 2rem 0;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-    .card h3 { margin-top: 0; font-size: 1.05rem; }
-    .card p { color: var(--muted); margin-bottom: 0; font-size: 0.95rem; }
-    footer {
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 1rem; }
-    footer a:hover { color: var(--text); }
-  </style>
+  <title>HallHop — A little hop. Then right back.</title>
+  <meta name="description" content="A fast, privacy-first classroom hall pass station for iPad, Mac, and Raspberry Pi, paired with a real-time iPhone app for teachers." />
+  <meta property="og:title" content="HallHop — Classroom Hall Pass Station" />
+  <meta property="og:description" content="Tap-to-go classroom hall passes for iPad, older MacBooks, and Raspberry Pi, with real-time teacher alerts and reports." />
+  <meta property="og:image" content="assets/og-share-1200x630.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <nav>
-      <a class="brand" href="/">HallHop</a>
-      <div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="assets/logo.svg" alt="HallHop logo" />
+        <span>HallHop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
+        <a href="#apps">Apps &amp; Kiosk</a>
         <a href="#hosting">Hosted vs Self-Hosted</a>
-        <a href="/support.html">Support</a>
-        <a href="/privacy.html">Privacy</a>
-      </div>
-    </nav>
+        <a href="docs/">Docs</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <h1>A little hop. Then right back.</h1>
-      <p>
-        HallHop is a fast, privacy-first classroom hall pass station for iPad, Mac, and Raspberry Pi,
-        paired with a real-time iPhone app for teachers.
-      </p>
-      <a class="cta" href="#hosting">Get Started</a>
-      <a class="cta secondary" href="/support.html">Documentation &amp; Support</a>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Classroom Hall Pass Station</div>
+          <h1>A little hop. Then right back.</h1>
+          <p class="lead">
+            HallHop turns a classroom iPad, older MacBook, or Raspberry Pi into a quiet,
+            two-tap hall pass kiosk—paired with a native iPhone app so teachers always know
+            who is out and for how long.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#hosting">Get Started</a>
+            <a class="btn secondary" href="docs/">Self-Hosting &amp; Setup Docs</a>
+          </div>
+          <div class="hero-meta">
+            <span>iPhone &amp; iPad apps</span>
+            <span>MacBook Kiosk (macOS 12+)</span>
+            <span>Self-hostable with Docker</span>
+          </div>
+        </div>
+
+        <div class="device-stage" aria-label="HallHop Kiosk and Teacher App preview">
+          <div class="kiosk-frame">
+            <div class="kiosk-bar">
+              <span>Room 204 &bull; Student Kiosk</span>
+              <span class="status-pill"><span class="status-dot"></span> Connected</span>
+            </div>
+            <div class="kiosk-body">
+              <div class="mock-roster">
+                <div class="mock-tile">
+                  <strong>Maya L.</strong>
+                  <span>In class</span>
+                </div>
+                <div class="mock-tile out">
+                  <strong>Noah P.</strong>
+                  <span>Bathroom &bull; 3m</span>
+                </div>
+                <div class="mock-tile">
+                  <strong>Avery K.</strong>
+                  <span>In class</span>
+                </div>
+                <div class="mock-tile">
+                  <strong>Liam R.</strong>
+                  <span>In class</span>
+                </div>
+              </div>
+              <div class="mock-sidebar">
+                <h4>Out Now <span class="mock-count">1</span></h4>
+                <div class="mock-pass">
+                  <strong>Noah P.</strong>
+                  <small>Bathroom &bull; 3m 12s</small>
+                </div>
+                <div style="font-size:0.74rem; color: var(--muted);">
+                  Tap your name again when you return.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-badge">
+            <img src="assets/logo.svg" alt="" />
+            <div>
+              <strong>HallHop Teacher Alert</strong>
+              <small>Noah P. signed out to Bathroom &bull; Room 204</small>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>Tap-to-Go Kiosk</h3>
-        <p>Students tap their name and destination on a classroom iPad, older MacBook, or Raspberry Pi touchscreen.</p>
-      </div>
-      <div class="card">
-        <h3>Teacher Companion App</h3>
-        <p>See who is out right now from your iPhone, get instant notifications, and export PDF or CSV pass reports.</p>
-      </div>
-      <div class="card">
-        <h3>Privacy-First</h3>
-        <p>Minimal student data, no ads, no tracking. Run on our managed cloud or self-host on your own server with ntfy.</p>
+    <section id="apps">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for real classroom hardware</h2>
+          <p>Use the devices you already have on your desk or near the door—no proprietary tablets or expensive district contracts required.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">iOS 17+</span>
+            <h3>HallHop for Teachers</h3>
+            <p>Check who is out from anywhere in the room, mark students returned, receive instant push notifications, and export PDF or CSV pass reports from your iPhone.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag peach">iPadOS 15+</span>
+            <h3>HallHop Kiosk for iPad</h3>
+            <p>Full-screen touchscreen kiosk designed for Guided Access. Keeps the screen awake, highlights outgoing students in amber, and supports optional pass queues.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">macOS 12+ &amp; Raspberry Pi</span>
+            <h3>MacBook &amp; Web Kiosk</h3>
+            <p>Give an older classroom MacBook (including 2015+ Intel Airs) or a Raspberry Pi touchscreen a second life as a dedicated door-side hall pass station.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="hosting" class="grid">
-      <div class="card">
-        <h3>Managed Cloud</h3>
-        <p>Zero server setup, automatic backups, and native Apple Push Notifications (APNs) straight to the Teacher app.</p>
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quiet for students. Insightful for teachers.</h2>
+          <p>Designed to eliminate classroom interruptions without turning a hall pass into surveillance.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Two-Tap Sign-Out</h3>
+            <p>Students tap their name, pick a destination (Bathroom, Water, Office, Library, or your custom list), and tap again when they return.</p>
+          </article>
+          <article class="card">
+            <h3>Smart Queues &amp; Limits</h3>
+            <p>Set per-destination capacity limits so students automatically join a clear, numbered queue instead of interrupting your lesson.</p>
+          </article>
+          <article class="card">
+            <h3>Clean Pass Reports</h3>
+            <p>Filter by student or class over any date range. Print or save clean PDF summaries with charts, or export full CSV logs for parent meetings.</p>
+          </article>
+          <article class="card">
+            <h3>Fast Roster Import</h3>
+            <p>Paste names directly from your gradebook or upload a CSV/TSV file. Archive former students anytime without losing historical pass records.</p>
+          </article>
+          <article class="card">
+            <h3>Flexible Notifications</h3>
+            <p>Get native Apple Push Notifications (APNs) on the hosted service, or connect your own <code>ntfy</code> server when self-hosting.</p>
+          </article>
+          <article class="card">
+            <h3>Privacy by Design</h3>
+            <p>No student logins, no ads, no third-party tracking, and no data brokers. Only the display names and timestamps you choose to record.</p>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <h3>Self-Hosted (Free)</h3>
-        <p>Deploy with Docker Compose on your own hardware. Full data ownership and optional ntfy notification support.</p>
+    </section>
+
+    <section id="hosting">
+      <div class="container">
+        <div class="section-header">
+          <h2>Self-host for free, or let us run it for you</h2>
+          <p>Privacy-conscious teachers and IT departments will always be able to self-host HallHop on their own hardware.</p>
+        </div>
+        <div class="grid-2">
+          <article class="plan-card">
+            <span class="card-tag">Full Ownership</span>
+            <h3>Self-Hosted</h3>
+            <div class="plan-price">Free <span>forever</span></div>
+            <p class="muted">Run HallHop on your own Docker host, school server, or Raspberry Pi.</p>
+            <ul class="checklist">
+              <li>Single Docker Compose container (Node + SQLite)</li>
+              <li>100% of classroom data stays on your hardware</li>
+              <li>Built-in <code>ntfy</code> notification support in settings</li>
+              <li>Works with the web kiosk, iPad Kiosk, Mac Kiosk, and Teacher app</li>
+              <li>Automatic local SQLite snapshots &amp; easy backups</li>
+            </ul>
+            <a class="btn secondary" href="docs/#self-hosting">Read Self-Hosting Guide</a>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="card-tag peach">Coming Soon &bull; TestFlight Beta</span>
+            <h3>HallHop Hosted</h3>
+            <div class="plan-price">Free Trial <span>then simple teacher pricing</span></div>
+            <p class="muted">Zero server setup. Reliable cloud hosting with automatic backups and native iOS push alerts.</p>
+            <ul class="checklist">
+              <li>Up and running in under 2 minutes—no Docker or server needed</li>
+              <li>Native Apple Push Notifications (APNs) in the Teacher iPhone app</li>
+              <li>Automated encrypted cloud backups &amp; updates</li>
+              <li>Canadian &amp; North American hosting options</li>
+              <li>Cancel anytime, export your data anytime</li>
+            </ul>
+            <a class="btn" href="support.html#beta">Join the TestFlight Beta</a>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>&copy; HallHop</span>
-    <div>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/support.html">Support</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 HallHop. A little hop. Then right back.</span>
+      <div class="footer-links">
+        <a href="docs/">Documentation</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/scottwf/hallhop-website">GitHub</a>
+      </div>
     </div>
   </footer>
 </body>
