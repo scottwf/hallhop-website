@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — HallHop Docs</title>
+  <meta name="description" content="Release history and build changelog for HallHop Teacher iOS, HallHop Kiosk (iPad &amp; Mac), and the HallHop server." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/logo.svg" alt="HallHop logo" />
+        <span>HallHop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#features">Features</a>
+        <a href="../#hosting">Hosted vs Self-Hosted</a>
+        <a href="./">Docs</a>
+        <a href="changelog.html" aria-current="page">Changelog</a>
+        <a href="../support.html">Support</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <div class="eyebrow">Release History</div>
+    <h1>HallHop Changelog</h1>
+    <p class="lead">What's new in each TestFlight build, MacBook Kiosk release, and server update.</p>
+
+    <h2 id="ios-1-0-0-build-4">iOS Teacher App — v1.0.0 (Build 4) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <ul>
+      <li><strong>Native iOS Shortcuts (App Intents):</strong> Added <em>Pause Hallway</em> (with optional minutes), <em>Resume Hallway</em>, <em>Toggle Hallway Pause</em> (ideal for NFC tag automations), <em>Check Who Is Out</em>, and <em>Mark Student Returned</em>.</li>
+      <li><strong>Full In-App Classroom Setup (no website required):</strong> New <strong>Classroom Setup</strong> section in Settings to manage everything directly on iPhone:
+        <ul>
+          <li><strong>Students &amp; Roster Import:</strong> Search, add, rename, archive/restore students, and bulk-import from pasted text or CSV files with live duplicate preview.</li>
+          <li><strong>Destinations &amp; Limits:</strong> Add/edit/archive destinations, pick icons, and set per-destination capacity and overdue minute alerts.</li>
+          <li><strong>Rules &amp; Blocked Times:</strong> Classroom max-out limit, end-of-day summary time, weekday blocked departure schedules, and kiosk display options.</li>
+          <li><strong>Classroom, Kiosk &amp; Substitute:</strong> Rename classroom, view/revoke paired web kiosks, configure the kiosk pause PIN, and generate/copy substitute teacher access codes.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2 id="mac-kiosk-1-0-0">HallHop Kiosk for Mac — v1.0.0 (Build 3) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <ul>
+      <li><strong>Universal macOS 12+ App:</strong> Native Universal binary (<code>arm64</code> + <code>x86_64</code>) supporting both Apple Silicon and older Intel classroom MacBooks.</li>
+      <li><strong>Kiosk Ergonomics:</strong> Keeps the display awake while open, includes a Full Screen toggle button, <code>⌘R</code> refresh shortcut, and keyboard confirmation shortcuts.</li>
+    </ul>
+
+    <h2 id="ios-1-0-0-build-3">iOS Teacher App — v1.0.0 (Build 3) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <ul>
+      <li><strong>Optional Lock Screen &amp; Dynamic Island Live Activity:</strong> Opt-in toggle under <strong>Settings &rarr; Live Activity</strong> displays who is currently out with live ticking timers, overdue highlights, and automatic push-to-start / auto-dismiss on iOS 17.2+.</li>
+      <li><strong>iOS 26 Liquid Glass Design:</strong> Floating translucent tab bar with scroll-minimize behavior, a floating active-pass bottom accessory pill when browsing Reports or Settings, and Liquid Glass buttons.</li>
+    </ul>
+
+    <h2 id="server-2026-12-09">HallHop Server — Dec 9, 2026</h2>
+    <ul>
+      <li><strong>APNs Live Activity Support:</strong> Added <code>/api/teacher/live-activity</code> token registration and automatic <code>liveactivity</code> push-to-start, update, overdue, and end dispatches.</li>
+      <li><strong>Cleaner Notification Copy:</strong> Put the student name and action directly in the notification heading (e.g., <em>Chase left for Bathroom</em>, <em>Chase returned from Bathroom</em>, <em>Chase overdue &middot; Bathroom</em>), removed timezone/disclaimer clutter, and formatted durations cleanly.</li>
+      <li><strong>Web Brand Assets:</strong> Added updated favicon, Apple touch icon, PWA manifest, and Open Graph share image.</li>
+    </ul>
+
+    <h2 id="ios-1-0-0-build-2">iOS Teacher &amp; iPad Kiosk — v1.0.0 (Builds 1–2) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 6, 2026</small></h2>
+    <ul>
+      <li><strong>Initial TestFlight Release:</strong> Native SwiftUI Teacher app (Today board, timed pauses, Reports &amp; CSV export, APNs push notifications) and iPadOS 15+ Guided Access Kiosk app.</li>
+      <li><strong>Server Mobile API:</strong> Bearer token auth, multi-classroom switching, and native HTTP/2 APNs push delivery alongside <code>ntfy</code>.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 HallHop.</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="./">Documentation</a>
+        <a href="../support.html">Support</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
