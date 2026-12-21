@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+<!--
+  HOW TO ADD AN ENTRY
+  Entries are grouped per app (teacher iPhone, Kiosk iPad, Kiosk Mac, teacher Mac, Server), newest first.
+  1. Add an <h2> with a unique id, the build number and the date, in the same style as the ones below
+     (see the <small> date tag), then a <ul> of plain-language bullets a teacher would understand.
+  2. Add it at the top of that app's section. Do not mention testers, student names or secrets.
+  3. If one build ships in several apps, add a line in each app's section.
+  4. Check links with the CI check (HTML validation and link check) before opening the PR.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -29,9 +38,27 @@
   <main class="container prose">
     <div class="eyebrow">Release History</div>
     <h1>HallHop Changelog</h1>
-    <p class="lead">What's new in each TestFlight build, MacBook Kiosk release, and server update.</p>
+    <p class="lead">What's new in each TestFlight build, by app: HallHop (iPhone and Mac), HallHop Kiosk (iPad and Mac), and the server.</p>
 
-    <h2 id="ios-1-0-0-build-4">iOS Teacher App — v1.0.0 (Build 4) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <h2 id="teacher-ios">HallHop (teacher app, iPhone)</h2>
+
+    <h2 id="teacher-build-6">Build 6 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 20, 2026</small></h2>
+    <ul>
+      <li><strong>New address:</strong> The app now connects to <code>app.hallhop.ca</code> by default. If you were using the old <code>hallhop.woods-fehr.ca</code> address, the app switches you over on its own, with no new sign-in. The old address still works for now.</li>
+    </ul>
+
+    <h2 id="teacher-build-5">Build 5 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 18, 2026</small></h2>
+    <ul>
+      <li><strong>Reports, with charts:</strong> See passes by period, by time of day, by weekday, and a student-by-period grid.</li>
+      <li><strong>Patterns:</strong> Reports point out repeat patterns, such as the same student leaving at the same time.</li>
+      <li><strong>Apple Intelligence summary:</strong> On supported devices, an optional written summary of a report, created on your device. It stays hidden where it isn't supported.</li>
+      <li><strong>Bell schedule:</strong> Set up your periods in Settings. Passes and reports now show which period they happened in.</li>
+      <li><strong>Live Activity:</strong> Now shows how many passes a student has had today (&ldquo;Nth pass today&rdquo;), with a switch in Settings to turn it off.</li>
+      <li><strong>Passes:</strong> New Recent Passes list and a pass editor to fix mistakes, plus a switch for ntfy backup notifications.</li>
+      <li><strong>Kiosk pairing by code:</strong> Pair a kiosk by typing a short code, and remove a single kiosk without affecting the others.</li>
+    </ul>
+
+    <h2 id="teacher-build-4">Build 4 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
     <ul>
       <li><strong>Native iOS Shortcuts (App Intents):</strong> Added <em>Pause Hallway</em> (with optional minutes), <em>Resume Hallway</em>, <em>Toggle Hallway Pause</em> (ideal for NFC tag automations), <em>Check Who Is Out</em>, and <em>Mark Student Returned</em>.</li>
       <li><strong>Full In-App Classroom Setup (no website required):</strong> New <strong>Classroom Setup</strong> section in Settings to manage everything directly on iPhone:
@@ -44,16 +71,76 @@
       </li>
     </ul>
 
-    <h2 id="mac-kiosk-1-0-0">HallHop Kiosk for Mac — v1.0.0 (Build 3) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <h2 id="teacher-build-3">Build 3 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <ul>
+      <li><strong>Optional Lock Screen &amp; Dynamic Island Live Activity:</strong> Opt-in toggle under <strong>Settings &rarr; Live Activity</strong> displays who is currently out with live ticking timers, overdue highlights, and automatic push-to-start / auto-dismiss on iOS 17.2+.</li>
+      <li><strong>iOS 26 Liquid Glass Design:</strong> Floating translucent tab bar with scroll-minimize behavior, a floating active-pass bottom accessory pill when browsing Reports or Settings, and Liquid Glass buttons.</li>
+    </ul>
+
+    <h2 id="teacher-build-1-2">Builds 1&ndash;2 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 6, 2026</small></h2>
+    <ul>
+      <li><strong>Initial TestFlight Release:</strong> Native SwiftUI Teacher app with the Today board, timed pauses, Reports &amp; CSV export, and push notifications.</li>
+    </ul>
+
+    <h2 id="kiosk-ios">HallHop Kiosk (iPad)</h2>
+
+    <h2 id="kiosk-ios-build-6">Build 6 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 20, 2026</small></h2>
+    <ul>
+      <li><strong>Student initials:</strong> Student tiles now show a small initials circle, so names are quicker to spot.</li>
+      <li><strong>Clearer pairing:</strong> If a pairing code is wrong or expired, the message now appears right on the pairing screen.</li>
+      <li><strong>New address:</strong> Defaults to <code>app.hallhop.ca</code>. Kiosks already paired to the old address are moved over automatically; you don't need to pair again. The old address still works for now.</li>
+    </ul>
+
+    <h2 id="kiosk-ios-build-5">Build 5 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 18, 2026</small></h2>
+    <ul>
+      <li><strong>Pair with a code:</strong> Pair a kiosk by entering a short code from the teacher app. A server fix means the code no longer fails with a &ldquo;Please use the configured HallHop address&rdquo; error.</li>
+    </ul>
+
+    <h2 id="kiosk-ios-build-1-4">Builds 1&ndash;4 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 6&ndash;9, 2026</small></h2>
+    <ul>
+      <li><strong>Initial TestFlight Release:</strong> iPadOS 15+ kiosk for use with Guided Access. Builds 3&ndash;4 carried the shared Liquid Glass look and kiosk display options.</li>
+    </ul>
+
+    <h2 id="kiosk-mac">HallHop Kiosk (Mac)</h2>
+
+    <h2 id="kiosk-mac-build-6">Build 6 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 20, 2026</small></h2>
+    <ul>
+      <li><strong>Student initials and clearer pairing messages,</strong> the same as the iPad kiosk.</li>
+      <li><strong>New address:</strong> Defaults to <code>app.hallhop.ca</code>, with automatic move-over from the old address.</li>
+      <li><strong>Locked-down kiosk mode:</strong> Once paired, the app goes full screen and hides the Dock and menu bar. App switching and Force Quit are blocked. To quit, press <code>⌘⌥⇧Q</code>.</li>
+    </ul>
+
+    <h2 id="kiosk-mac-testflight">TestFlight builds 1&ndash;2 <small style="color: var(--muted); font-weight: 500;">&middot; Dec 20, 2026</small></h2>
+    <ul>
+      <li><strong>First TestFlight builds</strong> of the Mac kiosk, running on both Apple Silicon and Intel Macs (macOS 12 and newer).</li>
+    </ul>
+
+    <h2 id="kiosk-mac-1-0-0">Version 1.0.0 (first release) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
     <ul>
       <li><strong>Universal macOS 12+ App:</strong> Native Universal binary (<code>arm64</code> + <code>x86_64</code>) supporting both Apple Silicon and older Intel classroom MacBooks.</li>
       <li><strong>Kiosk Ergonomics:</strong> Keeps the display awake while open, includes a Full Screen toggle button, <code>⌘R</code> refresh shortcut, and keyboard confirmation shortcuts.</li>
     </ul>
 
-    <h2 id="ios-1-0-0-build-3">iOS Teacher App — v1.0.0 (Build 3) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 9, 2026</small></h2>
+    <h2 id="mac-teacher">HallHop (teacher app, Mac)</h2>
+
+    <h2 id="mac-teacher-new">New app <small style="color: var(--muted); font-weight: 500;">&middot; Dec 17, 2026</small></h2>
     <ul>
-      <li><strong>Optional Lock Screen &amp; Dynamic Island Live Activity:</strong> Opt-in toggle under <strong>Settings &rarr; Live Activity</strong> displays who is currently out with live ticking timers, overdue highlights, and automatic push-to-start / auto-dismiss on iOS 17.2+.</li>
-      <li><strong>iOS 26 Liquid Glass Design:</strong> Floating translucent tab bar with scroll-minimize behavior, a floating active-pass bottom accessory pill when browsing Reports or Settings, and Liquid Glass buttons.</li>
+      <li><strong>HallHop for Mac:</strong> A native Mac version of the teacher app for macOS 14 and newer (Apple Silicon and Intel), with the same Today board, reports and Classroom Setup as the iPhone app.</li>
+      <li><strong>New address:</strong> Defaults to <code>app.hallhop.ca</code> (Dec 20).</li>
+      <!-- TODO: add the Mac teacher TestFlight build number and date once it is uploaded. -->
+    </ul>
+
+    <h2 id="server">HallHop Server</h2>
+
+    <h2 id="server-2026-12-20">Dec 20, 2026 <small style="color: var(--muted); font-weight: 500;">&middot; HallHop Hosted</small></h2>
+    <ul>
+      <li><strong>app.hallhop.ca:</strong> HallHop Hosted now lives at <code>app.hallhop.ca</code>. The old address keeps working for now, so existing apps and kiosks don't break.</li>
+      <li><strong>Mobile features on the main server:</strong> Teacher app sign-in, push notifications, bell schedule and kiosk pairing by code are all part of the main release now.</li>
+    </ul>
+
+    <h2 id="server-2026-12-17">Dec 17, 2026 <small style="color: var(--muted); font-weight: 500;">&middot; HallHop Hosted</small></h2>
+    <ul>
+      <li><strong>Bell schedule and period reports:</strong> Each classroom can have its own bell schedule, and reports break down passes by period. Live Activity shows how many passes a student has had today.</li>
     </ul>
 
     <h2 id="server-2026-12-09">HallHop Server — Dec 9, 2026</h2>
@@ -63,9 +150,8 @@
       <li><strong>Web Brand Assets:</strong> Added updated favicon, Apple touch icon, PWA manifest, and Open Graph share image.</li>
     </ul>
 
-    <h2 id="ios-1-0-0-build-2">iOS Teacher &amp; iPad Kiosk — v1.0.0 (Builds 1–2) <small style="color: var(--muted); font-weight: 500;">&middot; Dec 6, 2026</small></h2>
+    <h2 id="server-2026-12-06">HallHop Server &mdash; Dec 6, 2026</h2>
     <ul>
-      <li><strong>Initial TestFlight Release:</strong> Native SwiftUI Teacher app (Today board, timed pauses, Reports &amp; CSV export, APNs push notifications) and iPadOS 15+ Guided Access Kiosk app.</li>
       <li><strong>Server Mobile API:</strong> Bearer token auth, multi-classroom switching, and native HTTP/2 APNs push delivery alongside <code>ntfy</code>.</li>
     </ul>
   </main>
